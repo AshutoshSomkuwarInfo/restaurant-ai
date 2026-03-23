@@ -1,23 +1,18 @@
-# 🍽 Restaurant Review Intelligence System
+# 🍽 AI-Powered Restaurant Review Intelligence System
 
 ## 📌 Overview
 
-This project is an **AI-powered restaurant review analysis system** that converts unstructured customer reviews into meaningful business insights.
+This project is an **AI-driven restaurant review analysis platform** that transforms unstructured customer reviews into structured business insights.
 
-It performs:
-
-* ✅ Aspect-Based Sentiment Analysis (ABSA)
-* ✅ Sentiment Classification using Transformer models
-* ✅ Insight generation for business decisions
-* ✅ Interactive dashboard visualization using Streamlit
+It leverages **transformer-based NLP (RoBERTa)** to perform **aspect-level sentiment analysis** and provides actionable insights via an interactive dashboard.
 
 ---
 
-## 🚀 Features
+## 🚀 Key Features
 
-### 🔍 Review Analysis
+### 🔍 Aspect-Based Sentiment Analysis (ABSA)
 
-* Extracts key aspects:
+* Extracts key aspects from reviews:
 
   * Food
   * Service
@@ -25,30 +20,45 @@ It performs:
   * Price
   * Hygiene
   * Delivery
-* Performs sentiment analysis for each aspect
+* Performs **aspect-aware sentiment analysis** using contextual sentence extraction
 
 ---
 
-### 📊 Dashboard Insights
+### 🤖 Transformer-Based Sentiment Model
 
-* Sentiment distribution (Pie Chart)
-* Aspect frequency (Bar Chart)
-* Aspect vs Sentiment breakdown
-* 🚨 Top complaint areas
-* 🌟 Best performing aspect
-* 📈 Summary metrics
+* Uses **RoBERTa (cardiffnlp/twitter-roberta-base-sentiment)**
+* Handles long reviews using:
+
+  * Input truncation
+  * Max token length control (512)
+* Converts model outputs into:
+
+  * POSITIVE
+  * NEUTRAL
+  * NEGATIVE
+
+---
+
+### 📊 Interactive Dashboard (Streamlit)
+
+* 🥧 Sentiment Distribution
+* 📊 Aspect Frequency
+* 📊 Aspect vs Sentiment Breakdown
+* 🚨 Top Complaint Areas
+* 🌟 Best Performing Aspect
+* 📌 Summary Metrics (Total, Positive, Negative)
 
 ---
 
 ## 🧠 Tech Stack
 
-| Component       | Technology               |
-| --------------- | ------------------------ |
-| Frontend        | Streamlit                |
-| Backend (logic) | Python                   |
-| NLP Model       | HuggingFace Transformers |
-| Data Handling   | Pandas                   |
-| Visualization   | Plotly                   |
+| Component       | Technology                         |
+| --------------- | ---------------------------------- |
+| Frontend        | Streamlit                          |
+| NLP Model       | HuggingFace Transformers (RoBERTa) |
+| Programming     | Python                             |
+| Data Processing | Pandas                             |
+| Visualization   | Plotly                             |
 
 ---
 
@@ -58,11 +68,11 @@ It performs:
 restaurant-ai/
 │
 ├── dashboard/
-│   ├── dashboard_app.py
-│   ├── aspect.py
-│   ├── sentiment.py
+│   ├── dashboard_app.py      # Main Streamlit app
+│   ├── aspect.py             # Aspect extraction logic
+│   ├── sentiment.py          # RoBERTa sentiment model
 │
-├── reviews.csv
+├── reviews.csv               # Dataset
 ├── requirements.txt
 ├── README.md
 ```
@@ -111,9 +121,10 @@ streamlit run dashboard/dashboard_app.py
 
 1. Load dataset (`reviews.csv`)
 2. Extract aspects from each review
-3. Perform sentiment analysis using transformer model
-4. Aggregate results
-5. Visualize insights on dashboard
+3. Identify relevant sentence for each aspect
+4. Perform sentiment analysis using RoBERTa
+5. Aggregate results
+6. Generate insights and visualize in dashboard
 
 ---
 
@@ -134,32 +145,32 @@ Service → Negative
 
 ---
 
+## 📈 Insights Generated
+
+* Identify most problematic aspects (e.g., service issues)
+* Detect best-performing areas (e.g., food quality)
+* Provide overall sentiment distribution
+* Enable data-driven decision-making
+
+---
+
 ## ⚠️ Limitations
 
-* Aspect extraction is rule-based (can be improved)
-* Uses pretrained sentiment model (not fine-tuned)
-* Long reviews are truncated for model compatibility
+* Aspect extraction is rule-based (keyword matching)
+* Model is pretrained (not fine-tuned on custom dataset)
+* Very long reviews are truncated
 
 ---
 
 ## 🔮 Future Improvements
 
-* 🔥 True ABSA using fine-tuned transformer models
-* 📊 Time-based trend analysis
+* 🔥 True ABSA using token-level classification
+* 🧠 Fine-tuned RoBERTa on restaurant dataset
+* 📊 Time-series trend analysis
 * 🗄️ Database integration (PostgreSQL)
-* 🌍 Multilingual support
-* ☁️ Deployment on AWS
+* ☁️ Cloud deployment (AWS)
 
----
-
-## 👨‍💻 Authors
-
-* Ashutosh Somkuwar
-* Ricky Deeven
-* Yashwant H Shirname
-
----
 
 ## 📜 License
 
-This project is for academic and educational purposes.
+This project is developed for academic and educational purposes.
