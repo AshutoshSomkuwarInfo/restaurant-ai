@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+transformers
+torch
+pandas
+sqlalchemy
+psycopg2-binary
+streamlit
+plotly
+python-dotenv
+bertopic
