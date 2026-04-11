@@ -1,7 +1,10 @@
 fastapi
 uvicorn
 transformers
+datasets
+accelerate
 torch
+numpy
 pandas
 sqlalchemy
 psycopg2-binary
